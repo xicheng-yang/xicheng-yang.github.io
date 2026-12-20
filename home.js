@@ -1,10 +1,25 @@
 const $ = s => document.querySelector(s)
 const nav = $('#nav'), menu = $('.menu'), language = $('.language'), copy = $('#copy')
 const links = Array.from(nav.querySelectorAll('a'))
+const sections = links.filter(a => a.getAttribute('href').startsWith('#'))
+const pageLinks = Array.from(document.querySelectorAll('a[href^="./"], a[href^="../"]'), a => [a, a.href])
 const phrases = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent])
 let zh = new URLSearchParams(location.search).get('lang') === 'zh'
 let timer
-for(const button of [copy, language, menu]) button.hidden = false
+for(const button of [copy, language, menu]) if(button) button.hidden = false
+
+function pageUrl(href) {
+  const url = new URL(href, location.href)
+  if (url.protocol === 'file:' && url.pathname.endsWith('/')) url.pathname += 'index.html'
+  if (zh) url.searchParams.set('lang', 'zh')
+  return url
+}
+
+// Bookmarks from the original one-page site still use fragment identifiers.
+function followLegacyLink(){
+  const page = {'#projects':'./software/', '#harmonyos':'./harmonyos/'}[location.hash]
+  if(page) location.replace(pageUrl(page))
+}
 
 function closeMenu(){
   menu.setAttribute('aria-expanded', 'false')
@@ -24,16 +39,18 @@ document.addEventListener('focusin', e => {if(!e.target.closest('header')) close
 function setLanguage(){
   document.documentElement.lang = zh ? 'zh-Hans' : 'en'
   for(const [el,en] of phrases) el.textContent = zh ? el.dataset.zh : en
+  for(const [a,href] of pageLinks) a.href = pageUrl(href)
   const label=language.querySelector('span')
   label.textContent=zh?'English':'中文'
   label.lang=zh?'en':'zh-Hans'
   language.setAttribute('aria-label',zh?'Switch to English':'切换至中文')
   nav.setAttribute('aria-label',zh?'页面导航':'Sections')
   menu.setAttribute('aria-label',zh?'菜单':'Menu')
-  copy.title=zh?'复制邮箱':'Copy email address'
-  copy.setAttribute('aria-label',copy.title)
-  $('#feedback').textContent=''
-  document.title=zh?'Xicheng Yang | 清华大学':'Xicheng Yang | Tsinghua University'
+  if(copy){
+    copy.title=zh?'复制邮箱':'Copy email address'
+    copy.setAttribute('aria-label',copy.title)
+    $('#feedback').textContent=''
+  }
   updateNav()
 }
 language.addEventListener('click',()=>{
@@ -44,7 +61,7 @@ language.addEventListener('click',()=>{
   try{history.replaceState({},'',url)}catch{}
   setLanguage()
 })
-copy.addEventListener('click', async ()=>{
+copy?.addEventListener('click', async ()=>{
   const address=$('.email a span')
   clearTimeout(timer)
   let copied=false
@@ -64,20 +81,26 @@ copy.addEventListener('click', async ()=>{
   timer=setTimeout(()=>$('#feedback').textContent='',2600)
 })
 function updateNav(){
-  let active=links[0]
+  if(!sections.length) return
+  let active=sections[0]
   const top=$('header').offsetHeight + Math.min(110,innerHeight/5)
-  for(const a of links.slice(1)) if($(a.hash).getBoundingClientRect().top<=top) active=a
-  if(scrollY>0 && innerHeight+scrollY >= document.documentElement.scrollHeight-2){
-    const requested=links.find(a=>a.hash===location.hash)
-    active=requested && $(requested.hash).getBoundingClientRect().top>=top-116 ? requested:links.at(-1)
+  for(const a of sections.slice(1)) if($(a.hash).getBoundingClientRect().top<=top) active=a
+  if(innerHeight+scrollY >= document.documentElement.scrollHeight-2){
+    const requested=sections.find(a=>a.hash===location.hash)
+    if(requested && $(requested.hash).getBoundingClientRect().top>=-2) active=requested
+    else if(scrollY>0) active=sections.at(-1)
   }
-  for(const a of links){
+  for(const a of sections){
     if(a===active) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
   }
 }
 setLanguage()
-window.addEventListener('scroll',updateNav,{passive:true})
-window.addEventListener('hashchange',updateNav)
+if(sections.length){
+  followLegacyLink()
+  window.addEventListener('scroll',updateNav,{passive:true})
+  window.addEventListener('hashchange',()=>{followLegacyLink();updateNav()})
+  document.fonts.ready.then(updateNav)
+}
+window.addEventListener('pageshow',closeMenu)
 window.addEventListener('resize',()=>{if(innerWidth>736) closeMenu();updateNav()})
-document.fonts.ready.then(updateNav)
