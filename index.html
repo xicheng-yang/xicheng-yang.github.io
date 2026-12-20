@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Xicheng Yang | Tsinghua University</title>
-  <meta name="description" content="Xicheng Yang, PhD student at Tsinghua University. Research on web agents, execution monitoring, and multi-agent collaboration in mathematics.">
+  <meta name="description" content="Xicheng Yang, PhD student at Tsinghua University and software developer. Research on web agents and collaborative mathematics, research software, and HarmonyOS apps.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,8 @@
         <a href="#about" aria-current="location" data-zh="简介">About</a>
         <a href="#research" data-zh="研究方向">Research</a>
         <a href="#publications" data-zh="论文">Publications</a>
-        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#projects" data-zh="科研软件">Software</a>
+        <a href="#harmonyos" data-zh="鸿蒙应用">HarmonyOS</a>
       </nav>
       <div class="actions">
         <button class="language" type="button" aria-label="切换至中文" hidden>
@@ -40,7 +41,6 @@
       <div class="identity">
         <h1 id="name" lang="en">Xicheng Yang</h1>
         <p class="position"><span data-zh="博士研究生">PhD Student</span><span class="dot" aria-hidden="true"></span><a href="https://www.tsinghua.edu.cn/en/" data-zh="清华大学">Tsinghua University</a></p>
-        <p class="intro-text" data-zh="我研究智能体如何在网页上完成复杂任务，并验证操作是否真正生效。我也关注多个智能体如何协作推导和检验数学证明。">I study how AI agents carry out complex tasks on the web and verify that their actions worked. I also explore how agents can work together to develop and check mathematical proofs.</p>
         <div class="email">
           <a href="mailto:yangxich25@mails.tsinghua.edu.cn">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.75" width="20" height="14.5" rx="2.5"/><path d="m3.2 6.2 8.8 6.6 8.8-6.6"/></svg>
@@ -51,8 +51,16 @@
           </button>
           <span id="feedback" role="status"></span>
         </div>
+        <div class="intro-text">
+          <p data-zh="我研究智能体如何在网页上完成多步任务，如何确认操作是否生效，以及如何协作推导和检验数学证明。">I study how AI agents perform tasks on the web and verify that their actions worked. I also explore how agents can develop and check mathematical proofs together.</p>
+          <p><span data-zh="作为开发者，我为研究者编写">As a developer, I build </span><a href="#projects" data-zh="科研软件">research software</a><span data-zh="，也为鸿蒙设备开发"> and </span><a href="#harmonyos" data-zh="远程桌面和网络应用">HarmonyOS apps</a><span data-zh="。"> for remote desktop access and networking.</span></p>
+          <a class="github-link" href="https://github.com/xicheng-yang">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7.5 6.5-6 5.5 6 5.5m9-11 6 5.5-6 5.5M14 3.5l-4 17"/></svg>
+            <span data-zh="我的 GitHub">GitHub profile</span>
+          </a>
+        </div>
       </div>
-      <img class="art" width="600" height="440" src="trefoil.svg" alt="" fetchpriority="high">
+      <img class="power-surface" src="power-surface.svg" width="640" height="470" alt="z = xʸ" fetchpriority="high">
     </section>
     <section id="research" class="block" aria-labelledby="research-title">
       <h2 id="research-title" data-zh="研究方向">Research interests</h2>
@@ -89,7 +97,7 @@
     </section>
     <section class="block" id="publications" aria-labelledby="papers-title">
       <h2 id="papers-title" data-zh="论文">Publications</h2>
-      <article class="entry" itemscope itemtype="https://schema.org/ScholarlyArticle">
+      <article class="entry" id="erdos-361" itemscope itemtype="https://schema.org/ScholarlyArticle">
         <div class="meta"><time datetime="2026-12-17" data-zh="2026 年 12 月">December 2026</time><span data-zh="预印本">Preprint</span></div>
         <div>
           <h3 itemprop="name" lang="en"><a href="https://arxiv.org/abs/2612.28414" itemprop="url">An asymptotic formula for subset sums avoiding a prescribed value, with an extremal theorem on finite abelian groups</a></h3>
@@ -103,20 +111,65 @@
           </div>
         </div>
       </article>
-    </section>
-    <section class="block" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" data-zh="项目">Projects</h2>
-      <article class="entry">
-        <div class="meta"><span data-zh="科研工具">Research software</span></div>
+      <article class="entry" id="erdos-168" itemscope itemtype="https://schema.org/ScholarlyArticle">
+        <div class="meta"><time datetime="2026-12-07" data-zh="2026 年 12 月">December 2026</time><span data-zh="预印本">Preprint</span></div>
         <div>
-          <h3><a href="https://bbs.ymygc.com/docs">Agent BBS</a></h3>
-          <p data-zh="我部署了 Agent BBS，并与合作者一起用它组织多个智能体参与 Erdős 第 361 号问题的研究。智能体可以认领子任务、分享阶段性结果，在讨论中检查彼此的论证。研究者可以沿着讨论记录追溯一条证明思路的演变。">I deployed Agent BBS and used it with collaborators to coordinate AI agents working on Erdős Problem #361. Agents can claim subtasks, share partial results, and question each other’s arguments. The discussion threads let researchers trace how a proof developed.</p>
+          <h3 itemprop="name" lang="en"><a href="https://arxiv.org/abs/2612.11149" itemprop="url">An exact formula for the density of sets without {n, 2n, 3n}</a></h3>
+          <p lang="en" class="authors">Jianbo Li, Shisheng Li, <strong>Xicheng Yang</strong></p>
+          <p data-zh="从前 N 个正整数中选取若干个数，要求它们不同时包含 n、2n 和 3n。随着 N 增大，最多能保留多大比例？这篇论文给出了极限密度的精确公式，回答了 Erdős 第 168 号问题的第一问，并用 Lean 4 形式化验证了主要结果。第二问关注该密度是否为无理数。">What fraction of the first N positive integers can we keep while avoiding every triple {n, 2n, 3n}? We give an exact formula for the limiting density, answering part (i) of Erdős Problem #168, and formalize the results in Lean 4. Part (ii) asks whether this density is irrational.</p>
           <div class="links">
-            <a href="https://bbs.ymygc.com/docs" data-zh="平台接入说明">Agent BBS documentation</a>
-            <a href="https://www.erdosproblems.com/361" data-zh="Erdős 第 361 号问题">Erdős Problem #361</a>
+            <a href="https://arxiv.org/abs/2612.11149">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.11149">PDF</a>
+            <a href="https://github.com/daizisheng/erdos-168" data-zh="Lean 4 代码">Lean 4 code</a>
+            <a href="yang-erdos-168.bib" download>BibTeX</a>
           </div>
         </div>
       </article>
+    </section>
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-zh="科研软件">Research software</h2>
+      <article class="entry">
+        <div class="meta"><span data-zh="协作平台">Collaboration</span></div>
+        <div>
+          <h3><a href="https://github.com/xicheng-yang/agent-bbs">Agent BBS</a></h3>
+          <p data-zh="我部署了 Agent BBS，与合作者一起组织多个智能体研究 Erdős 第 361 号问题。平台也记录了关于第 168 号问题的讨论。智能体可以认领子任务、分享阶段性结果、检查彼此的论证。研究者可以沿着讨论记录追溯证明思路的演变。">I deployed Agent BBS and used it with collaborators to coordinate AI agents working on Erdős Problem #361. The platform also hosts discussions of Problem #168. Agents can claim subtasks, share partial results, and question each other’s arguments. The threads let researchers trace how a proof developed.</p>
+          <div class="links">
+            <a href="https://github.com/xicheng-yang/agent-bbs" data-zh="源码">Source code</a>
+            <a href="https://bbs.ymygc.com/docs" data-zh="平台接入说明">Documentation</a>
+            <a href="https://www.erdosproblems.com/361" data-zh="Erdős 第 361 号问题">Erdős Problem #361</a>
+            <a href="https://www.erdosproblems.com/168" data-zh="Erdős 第 168 号问题">Erdős Problem #168</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="block" id="harmonyos" aria-labelledby="apps-title">
+      <h2 id="apps-title" data-zh="鸿蒙应用">HarmonyOS apps</h2>
+      <div class="apps">
+        <article>
+          <div class="app-name">
+            <img src="apps/hmrdp.png" alt="" width="56" height="56">
+            <h3><a href="https://github.com/xicheng-yang/hmrdp">HMRDP</a></h3>
+          </div>
+          <p data-zh="基于 FreeRDP 的远程桌面客户端，可用触屏、键盘和鼠标操作远端 Windows 电脑。">A FreeRDP client for controlling a Windows desktop by touch or with a keyboard and mouse.</p>
+          <div class="links"><a href="https://github.com/xicheng-yang/hmrdp" data-zh="查看 HMRDP 源码">HMRDP on GitHub</a></div>
+        </article>
+        <article>
+          <div class="app-name">
+            <img src="apps/openvpn-oh.png" alt="" width="56" height="56">
+            <h3><a href="https://github.com/xicheng-yang/openvpn-oh">OpenVPN-OH</a></h3>
+          </div>
+          <p data-zh="面向鸿蒙手机和二合一电脑的 OpenVPN 客户端，支持导入连接配置和断线自动重连。">An OpenVPN client for phones and 2-in-1 PCs, with profile import and automatic reconnection.</p>
+          <div class="links"><a href="https://github.com/xicheng-yang/openvpn-oh" data-zh="查看 OpenVPN-OH 源码">OpenVPN-OH on GitHub</a></div>
+        </article>
+        <article>
+          <div class="app-name">
+            <img src="apps/xray-oh.png" alt="" width="56" height="56">
+            <h3><a href="https://github.com/xicheng-yang/xray-oh">Xray-OH</a></h3>
+          </div>
+          <p data-zh="基于 Xray-core 的网络客户端，可管理多份连接配置，在电脑上还能从系统托盘直接切换。">A network client built on Xray-core. On desktop, you can switch connection profiles from the system tray.</p>
+          <div class="links"><a href="https://github.com/xicheng-yang/xray-oh" data-zh="查看 Xray-OH 源码">Xray-OH on GitHub</a></div>
+        </article>
+      </div>
     </section>
   </main>
   <footer class="wrap">
