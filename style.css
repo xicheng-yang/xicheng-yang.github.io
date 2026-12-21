@@ -79,13 +79,18 @@ h3 a:hover{color:var(--blue)}
 .subpage footer{margin-block:auto 0}
 .subpage h1{font-size:clamp(2.5rem,5.2vw,4.4rem);padding-bottom:clamp(1.5rem,3vw,2.5rem);border-bottom:1px solid var(--line);margin-bottom:clamp(2rem,4vw,3.4rem)}
 [lang=zh-Hans] .subpage h1{letter-spacing:0;font-family:inherit;font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.25}
-.software-detail{display:grid;grid-template-columns:27% 1fr;gap:2rem}
+.software-detail{display:grid;grid-template-columns:42% 1fr;gap:clamp(2rem,4vw,3.6rem);align-items:start}
 .software-detail+.software-detail{margin-top:clamp(2rem,4vw,3.4rem);padding-top:clamp(2rem,4vw,3.4rem);border-top:1px solid var(--line)}
 .software-detail h2{font-size:2.1rem;margin-bottom:.5rem}
 .software-detail h2 a,.app-name h2 a{color:inherit}
 .software-detail h2 a:hover,.app-name h2 a:hover{color:var(--blue)}
-.software-detail p:not(.meta){font-size:1.07rem;max-width:72ch}
+.software-detail p:not(.meta){font-size:1.025rem;max-width:72ch}
 .software-detail p+p{margin-top:1rem}
+.screenshot{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;color:var(--mute);font-size:.88rem;line-height:1.5}
+.screenshot img{grid-column:1/-1;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem;box-shadow:0 .25rem 1rem #172d590b}
+.screenshot:hover,.screenshot:focus-visible{color:var(--blue);text-decoration:none}
+.screenshot:hover img,.screenshot:focus-visible img{border-color:#91afe7}
+.screenshot .icon{width:1.1rem;height:1.1rem}
 .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,4vw,3.6rem)}
 .apps article{display:flex;flex-direction:column;align-items:flex-start}
 .app-name{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
@@ -118,7 +123,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);justify-content:space-
  .topics article,.topics article+article{padding:0;border:0;display:grid;grid-template-columns:4.5rem auto}
  .topics h3{margin-bottom:.3rem}
  .topic-img{grid-row:span 2}
- .software-detail{grid-template-columns:1fr;gap:1rem}
+ .software-detail{grid-template-columns:1fr;gap:1.6rem}
  .apps{grid-template-columns:1fr;gap:2rem}
  .apps article+article{border-top:1px solid var(--line);padding-top:2rem}
  .app-name{margin-bottom:.7rem}
